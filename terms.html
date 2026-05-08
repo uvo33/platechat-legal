@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service — PlateChat</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f0ede8;
+    --blue: #4fc3f7;
+    --orange: #f97316;
+    --gray: #888;
+    --card: #111;
+    --border: #1e1e1e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  header {
+    padding: 32px 24px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+
+  .logo-ring {
+    width: 36px; height: 36px;
+    border-radius: 50%; border: 3px solid var(--white);
+    flex-shrink: 0;
+  }
+
+  .header-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 2px; color: var(--white);
+  }
+
+  .header-badge {
+    margin-left: auto;
+    background: var(--orange); color: var(--black);
+    font-size: 11px; font-weight: 500;
+    padding: 4px 12px; border-radius: 20px; letter-spacing: 0.5px;
+  }
+
+  .hero {
+    padding: 64px 24px 48px;
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+
+  .hero::before {
+    content: 'TERMS';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 180px;
+    color: rgba(249,115,22,0.04);
+    top: -20px; right: -20px;
+    letter-spacing: 8px; pointer-events: none;
+  }
+
+  .hero-label { font-size: 11px; letter-spacing: 3px; color: var(--orange); text-transform: uppercase; margin-bottom: 12px; }
+  .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: 52px; letter-spacing: 3px; line-height: 1; margin-bottom: 16px; }
+  .hero-meta { color: var(--gray); font-size: 14px; }
+  .hero-meta span { color: var(--orange); }
+
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  .intro-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-left: 3px solid var(--orange); border-radius: 12px;
+    padding: 24px; margin-bottom: 48px;
+    font-size: 15px; color: var(--gray); line-height: 1.8;
+  }
+  .intro-card strong { color: var(--white); font-weight: 500; }
+
+  section { margin-bottom: 48px; }
+
+  .section-number { font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 3px; color: var(--orange); margin-bottom: 8px; }
+
+  h2 { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 2px; color: var(--white); margin-bottom: 16px; }
+
+  p { color: var(--gray); font-size: 15px; margin-bottom: 12px; }
+  p strong { color: var(--white); font-weight: 500; }
+
+  ul { list-style: none; margin: 12px 0 16px; }
+  ul li {
+    color: var(--gray); font-size: 15px;
+    padding: 6px 0 6px 20px; position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+  ul li:last-child { border-bottom: none; }
+  ul li::before { content: '→'; position: absolute; left: 0; color: var(--orange); font-size: 12px; }
+
+  .highlight-box {
+    background: rgba(79,195,247,0.06); border: 1px solid rgba(79,195,247,0.2);
+    border-radius: 12px; padding: 20px; margin: 16px 0;
+  }
+  .highlight-box p { margin: 0; }
+
+  .warning-box {
+    background: rgba(239,83,80,0.06); border: 1px solid rgba(239,83,80,0.2);
+    border-radius: 12px; padding: 20px; margin: 16px 0;
+  }
+  .warning-box p { margin: 0; color: #ef5350; }
+
+  .contact-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 32px; text-align: center; margin-top: 48px;
+  }
+  .contact-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 2px; margin-bottom: 8px; }
+  .contact-card p { margin-bottom: 16px; }
+  .contact-link {
+    display: inline-block; background: var(--orange); color: var(--black);
+    font-weight: 500; font-size: 14px; padding: 12px 28px;
+    border-radius: 30px; text-decoration: none; letter-spacing: 0.5px;
+  }
+
+  footer { border-top: 1px solid var(--border); padding: 24px; text-align: center; color: var(--gray); font-size: 13px; }
+  footer a { color: var(--blue); text-decoration: none; }
+
+  .divider { height: 1px; background: var(--border); margin: 32px 0; }
+
+  .prohibited-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0;
+  }
+  .prohibited-item {
+    background: rgba(239,83,80,0.06); border: 1px solid rgba(239,83,80,0.15);
+    border-radius: 10px; padding: 12px 14px;
+    color: var(--gray); font-size: 14px;
+  }
+  .prohibited-item::before { content: '✕ '; color: #ef5350; font-weight: bold; }
+
+  @media (max-width: 480px) { .prohibited-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-ring"></div>
+  <span class="header-title">PLATECHAT</span>
+  <span class="header-badge">Terms of Service</span>
+</header>
+
+<div class="hero">
+  <div class="hero-label">Legal Document</div>
+  <h1>Terms of Service</h1>
+  <p class="hero-meta">Last updated: <span>May 8, 2026</span> &nbsp;·&nbsp; Effective immediately</p>
+</div>
+
+<main>
+
+  <div class="intro-card">
+    Please read these Terms of Service carefully before using PlateChat. By creating an account or using the app, you agree to be bound by these terms. If you do not agree, <strong>do not use PlateChat</strong>.
+  </div>
+
+  <section>
+    <div class="section-number">01 / ELIGIBILITY</div>
+    <h2>Who Can Use PlateChat</h2>
+    <p>You must meet all of the following requirements to use PlateChat:</p>
+    <ul>
+      <li>Be at least <strong>18 years of age</strong></li>
+      <li>Hold a valid driver's license in the United States</li>
+      <li>Provide a valid US phone number for verification</li>
+      <li>Own or have authorized use of the license plate you register</li>
+      <li>Agree to these Terms and our Privacy Policy</li>
+    </ul>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <div class="section-number">02 / YOUR ACCOUNT</div>
+    <h2>Account Rules</h2>
+    <ul>
+      <li>You may only register <strong>one account</strong> per phone number</li>
+      <li>You may only register a license plate that belongs to you</li>
+      <li>You may change your plate number once every <strong>30 days</strong></li>
+      <li>You are responsible for all activity under your account</li>
+      <li>Do not share your account with anyone else</li>
+      <li>Notify us immediately if you suspect unauthorized use</li>
+    </ul>
+    <div class="highlight-box">
+      <p>🔒 Registering a plate that does not belong to you is a violation of these Terms and may result in immediate account termination.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <div class="section-number">03 / ACCEPTABLE USE</div>
+    <h2>What You Can & Can't Do</h2>
+    <p>PlateChat is designed for friendly, constructive communication between drivers. The following is strictly prohibited:</p>
+
+    <div class="prohibited-grid">
+      <div class="prohibited-item">Harassment or bullying</div>
+      <div class="prohibited-item">Threats of violence</div>
+      <div class="prohibited-item">Hate speech or discrimination</div>
+      <div class="prohibited-item">Spam or unsolicited messages</div>
+      <div class="prohibited-item">Sharing illegal content</div>
+      <div class="prohibited-item">Impersonating others</div>
+      <div class="prohibited-item">Stalking or following</div>
+      <div class="prohibited-item">Sexual or explicit content</div>
+      <div class="prohibited-item">Fraudulent activity</div>
+      <div class="prohibited-item">Registering fake plates</div>
+    </div>
+
+    <div class="warning-box">
+      <p>🚫 Violations may result in immediate and permanent account termination without notice or refund.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <div class="section-number">04 / CONTENT</div>
+    <h2>Your Content</h2>
+    <p>You retain ownership of content you post. By using PlateChat, you grant us a limited license to store and display your content to provide the service. You are solely responsible for everything you send.</p>
+    <ul>
+      <li>Do not send content that violates any law</li>
+      <li>Do not send content that infringes on intellectual property</li>
+      <li>We may remove any content that violates these Terms</li>
+      <li>We may preserve content for legal compliance purposes</li>
+    </ul>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <div class="section-number">05 / SAFETY</div>
+    <h2>Driver Safety</h2>
+    <div class="warning-box">
+      <p>🚗 <strong>Never use PlateChat while driving.</strong> Always pull over safely before sending or reading messages. You are solely responsible for operating your vehicle safely in compliance with all applicable laws.</p>
+    </div>
+    <p>PlateChat is not liable for any accidents, injuries, or damages resulting from distracted driving or use of the app while operating a vehicle.</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <div class="section-number">06 / DISCLAIMERS</div>
+    <h2>Disclaimers</h2>
+    <ul>
+      <li>PlateChat is provided "as is" without warranties of any kind</li>
+      <li>We do not verify the identity of users beyond phone verification</li>
+      <li>We are not responsible for content sent by other users</li>
+      <li>We do not guarantee message delivery or app availability</li>
+      <li>We are not liable for any damages arising from use of the app</li>
+    </ul>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <div class="section-number">07 / TERMINATION</div>
+    <h2>Termination</h2>
+    <p>We reserve the right to suspend or terminate your account at any time for violation of these Terms, suspicious activity, or for any other reason at our sole discretion. You may delete your account at any time through the app settings.</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <div class="section-number">08 / GOVERNING LAW</div>
+    <h2>Governing Law</h2>
+    <p>These Terms are governed by the laws of the <strong>United States</strong>. Any disputes arising from these Terms or your use of PlateChat shall be resolved through binding arbitration, except where prohibited by law.</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <div class="section-number">09 / CHANGES</div>
+    <h2>Changes to These Terms</h2>
+    <p>We may update these Terms at any time. We will notify you of material changes through the app. Your continued use of PlateChat after changes are posted means you accept the updated Terms.</p>
+  </section>
+
+  <div class="contact-card">
+    <h3>Questions About These Terms?</h3>
+    <p>Contact our legal team with any questions or concerns.</p>
+    <a href="mailto:legal@platechat.app" class="contact-link">legal@platechat.app</a>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 PlateChat · <a href="privacy.html">Privacy Policy</a> · United States</p>
+</footer>
+
+</body>
+</html>
