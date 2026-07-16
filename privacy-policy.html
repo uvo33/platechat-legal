@@ -1,391 +1,270 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy Policy — PlateChat</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap');
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — BumperTap</title>
+  <link rel="icon" type="image/png" href="images/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0a; --surface: #111; --border: #1e1e1e;
+      --accent: #4fc3f7; --white: #ffffff; --muted: #888;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--white); font-family: 'Inter', system-ui, sans-serif; line-height: 1.7; }
 
-  :root {
-    --black: #0a0a0a;
-    --white: #f0ede8;
-    --blue: #4fc3f7;
-    --orange: #f97316;
-    --gray: #888;
-    --card: #111;
-    --border: #1e1e1e;
-  }
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 32px; height: 64px;
+      background: rgba(10,10,10,0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-logo span { font-size: 17px; font-weight: 800; color: var(--white); }
+    .nav-back { font-size: 14px; color: var(--accent); text-decoration: none; font-weight: 500; }
+    .nav-back:hover { text-decoration: underline; }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+    .hero {
+      padding: 80px 32px 64px; border-bottom: 1px solid var(--border);
+      max-width: 760px; margin: 0 auto;
+    }
+    .hero-tag { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 900; letter-spacing: -0.5px; margin-bottom: 16px; }
+    .hero-meta { color: var(--muted); font-size: 14px; }
+    .hero-meta span { color: var(--accent); }
 
-  body {
-    background: var(--black);
-    color: var(--white);
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 300;
-    line-height: 1.8;
-  }
+    main { max-width: 760px; margin: 0 auto; padding: 56px 32px 96px; }
 
-  /* Header */
-  header {
-    padding: 32px 24px 24px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    position: sticky;
-    top: 0;
-    background: rgba(10,10,10,0.95);
-    backdrop-filter: blur(12px);
-    z-index: 100;
-  }
+    .intro-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 3px solid var(--accent); border-radius: 16px;
+      padding: 24px 28px; margin-bottom: 56px;
+      font-size: 15px; color: var(--muted); line-height: 1.8;
+    }
+    .intro-card strong { color: var(--white); font-weight: 600; }
 
-  .logo-ring {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 3px solid var(--white);
-    flex-shrink: 0;
-  }
+    section { margin-bottom: 52px; }
+    .section-number { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    h2 { font-size: 22px; font-weight: 800; color: var(--white); margin-bottom: 16px; letter-spacing: -0.3px; }
+    p { color: var(--muted); font-size: 15px; margin-bottom: 12px; line-height: 1.8; }
+    p strong { color: var(--white); font-weight: 600; }
 
-  .header-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 22px;
-    letter-spacing: 2px;
-    color: var(--white);
-  }
+    ul { list-style: none; margin: 12px 0 16px; display: flex; flex-direction: column; gap: 8px; }
+    ul li {
+      color: var(--muted); font-size: 15px; padding-left: 20px; position: relative; line-height: 1.6;
+    }
+    ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 12px; top: 3px; }
+    ul li strong { color: var(--white); font-weight: 600; }
 
-  .header-badge {
-    margin-left: auto;
-    background: var(--blue);
-    color: var(--black);
-    font-size: 11px;
-    font-weight: 500;
-    padding: 4px 12px;
-    border-radius: 20px;
-    letter-spacing: 0.5px;
-  }
+    .highlight-box {
+      background: rgba(79,195,247,0.06); border: 1px solid rgba(79,195,247,0.2);
+      border-radius: 12px; padding: 16px 20px; margin-top: 16px;
+    }
+    .highlight-box p { color: var(--muted); margin: 0; }
 
-  /* Hero */
-  .hero {
-    padding: 64px 24px 48px;
-    border-bottom: 1px solid var(--border);
-    position: relative;
-    overflow: hidden;
-  }
+    .warning-box {
+      background: rgba(255,107,53,0.06); border: 1px solid rgba(255,107,53,0.2);
+      border-radius: 12px; padding: 16px 20px; margin-top: 16px;
+    }
+    .warning-box p { color: var(--muted); margin: 0; }
 
-  .hero::before {
-    content: 'PRIVACY';
-    position: absolute;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 180px;
-    color: rgba(79,195,247,0.04);
-    top: -20px;
-    right: -20px;
-    letter-spacing: 8px;
-    pointer-events: none;
-  }
+    .divider { height: 1px; background: var(--border); margin: 48px 0; }
 
-  .hero-label {
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: var(--blue);
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
+    .contact-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 36px; text-align: center; margin-top: 56px;
+    }
+    .contact-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+    .contact-card p { color: var(--muted); margin-bottom: 20px; }
+    .contact-link {
+      display: inline-block; background: var(--accent); color: #000;
+      font-weight: 700; font-size: 14px; padding: 12px 24px;
+      border-radius: 50px; text-decoration: none; transition: opacity 0.2s;
+    }
+    .contact-link:hover { opacity: 0.85; }
 
-  .hero h1 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 52px;
-    letter-spacing: 3px;
-    line-height: 1;
-    margin-bottom: 16px;
-  }
+    footer {
+      border-top: 1px solid var(--border); padding: 32px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-left { display: flex; align-items: center; gap: 8px; }
+    .footer-left img { width: 24px; height: 24px; border-radius: 6px; }
+    .footer-left span { font-size: 13px; font-weight: 700; }
+    footer p { font-size: 13px; color: #333; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 13px; color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--accent); }
 
-  .hero-meta {
-    color: var(--gray);
-    font-size: 14px;
-  }
-
-  .hero-meta span { color: var(--blue); }
-
-  /* Content */
-  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
-
-  .intro-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--blue);
-    border-radius: 12px;
-    padding: 24px;
-    margin-bottom: 48px;
-    font-size: 15px;
-    color: var(--gray);
-    line-height: 1.8;
-  }
-
-  .intro-card strong { color: var(--white); font-weight: 500; }
-
-  section { margin-bottom: 48px; }
-
-  .section-number {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 13px;
-    letter-spacing: 3px;
-    color: var(--blue);
-    margin-bottom: 8px;
-  }
-
-  h2 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 28px;
-    letter-spacing: 2px;
-    color: var(--white);
-    margin-bottom: 16px;
-  }
-
-  p { color: var(--gray); font-size: 15px; margin-bottom: 12px; }
-  p strong { color: var(--white); font-weight: 500; }
-
-  ul {
-    list-style: none;
-    margin: 12px 0 16px;
-  }
-
-  ul li {
-    color: var(--gray);
-    font-size: 15px;
-    padding: 6px 0 6px 20px;
-    position: relative;
-    border-bottom: 1px solid var(--border);
-  }
-
-  ul li:last-child { border-bottom: none; }
-
-  ul li::before {
-    content: '→';
-    position: absolute;
-    left: 0;
-    color: var(--blue);
-    font-size: 12px;
-  }
-
-  .highlight-box {
-    background: rgba(79,195,247,0.06);
-    border: 1px solid rgba(79,195,247,0.2);
-    border-radius: 12px;
-    padding: 20px;
-    margin: 16px 0;
-  }
-
-  .highlight-box p { margin: 0; }
-
-  .warning-box {
-    background: rgba(249,115,22,0.06);
-    border: 1px solid rgba(249,115,22,0.2);
-    border-radius: 12px;
-    padding: 20px;
-    margin: 16px 0;
-  }
-
-  .warning-box p { margin: 0; color: #f97316; }
-
-  /* Contact */
-  .contact-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 32px;
-    text-align: center;
-    margin-top: 48px;
-  }
-
-  .contact-card h3 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 24px;
-    letter-spacing: 2px;
-    margin-bottom: 8px;
-  }
-
-  .contact-card p { margin-bottom: 16px; }
-
-  .contact-link {
-    display: inline-block;
-    background: var(--blue);
-    color: var(--black);
-    font-weight: 500;
-    font-size: 14px;
-    padding: 12px 28px;
-    border-radius: 30px;
-    text-decoration: none;
-    letter-spacing: 0.5px;
-  }
-
-  /* Footer */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 24px;
-    text-align: center;
-    color: var(--gray);
-    font-size: 13px;
-  }
-
-  footer a { color: var(--blue); text-decoration: none; }
-
-  .divider {
-    height: 1px;
-    background: var(--border);
-    margin: 32px 0;
-  }
-</style>
+    @media (max-width: 640px) {
+      nav { padding: 0 20px; }
+      .hero, main { padding-left: 20px; padding-right: 20px; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+  </style>
 </head>
 <body>
 
-<header>
-  <div class="logo-ring"></div>
-  <span class="header-title">PLATECHAT</span>
-  <span class="header-badge">Privacy Policy</span>
-</header>
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <img src="images/bumpertap-icon-top-menu.png" alt="BumperTap" />
+      <span>BumperTap</span>
+    </a>
+    <a class="nav-back" href="index.html">← Back to home</a>
+  </nav>
 
-<div class="hero">
-  <div class="hero-label">Legal Document</div>
-  <h1>Privacy Policy</h1>
-  <p class="hero-meta">Last updated: <span>May 8, 2026</span> &nbsp;·&nbsp; Effective immediately</p>
-</div>
-
-<main>
-
-  <div class="intro-card">
-    <strong>PlateChat</strong> ("we," "us," or "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application. Please read this carefully. <strong>By using PlateChat, you agree to the practices described in this policy.</strong>
+  <div class="hero">
+    <div class="hero-tag">Legal Document</div>
+    <h1>Privacy Policy</h1>
+    <p class="hero-meta">Last updated: <span>July 2026</span> &nbsp;·&nbsp; Effective immediately</p>
   </div>
 
-  <section>
-    <div class="section-number">01 / INFORMATION WE COLLECT</div>
-    <h2>What We Collect</h2>
-    <p>We collect information you provide directly to us, including:</p>
-    <ul>
-      <li><strong>License plate number and state</strong> — used to identify your account</li>
-      <li><strong>Phone number</strong> — used for verification via SMS; never shared with other users</li>
-      <li><strong>Username</strong> — optional display name shown to other drivers</li>
-      <li><strong>Profile photo</strong> — optional, uploaded by you</li>
-      <li><strong>Vehicle details</strong> — make, model, year, color (optional)</li>
-      <li><strong>Messages and media</strong> — texts, voice recordings, photos, and videos you send</li>
-      <li><strong>Push notification token</strong> — to deliver message notifications to your device</li>
-    </ul>
-    <p>We also automatically collect:</p>
-    <ul>
-      <li>Device type and operating system version</li>
-      <li>App usage data and crash reports</li>
-      <li>Login timestamps and session data</li>
-    </ul>
-  </section>
-
-  <div class="divider"></div>
-
-  <section>
-    <div class="section-number">02 / HOW WE USE YOUR INFORMATION</div>
-    <h2>How We Use It</h2>
-    <ul>
-      <li>To create and manage your account</li>
-      <li>To enable real-time messaging between drivers</li>
-      <li>To send push notifications for new messages</li>
-      <li>To verify your identity via SMS</li>
-      <li>To enforce our Terms of Service and safety policies</li>
-      <li>To investigate reports of harassment or abuse</li>
-      <li>To improve and maintain the app</li>
-    </ul>
-    <div class="highlight-box">
-      <p>🔒 <strong>Your phone number is never visible to other users.</strong> It is only used for account verification and is stored securely.</p>
+  <main>
+    <div class="intro-card">
+      <strong>BumperTap</strong> ("we," "us," or "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application. Please read this carefully. <strong>By using BumperTap, you agree to the practices described in this policy.</strong>
     </div>
-  </section>
 
-  <div class="divider"></div>
+    <section>
+      <div class="section-number">01 / Information We Collect</div>
+      <h2>What We Collect</h2>
+      <p>We collect information you provide directly to us, including:</p>
+      <ul>
+        <li><strong>License plate number and state</strong> — used to identify your account</li>
+        <li><strong>Phone number</strong> — used for verification via SMS; never shared with other users</li>
+        <li><strong>Username</strong> — optional display name shown to other drivers</li>
+        <li><strong>Profile photo</strong> — optional, uploaded by you</li>
+        <li><strong>Vehicle details</strong> — make, model, year, color (optional)</li>
+        <li><strong>Messages and media</strong> — texts, voice recordings, photos, and videos you send</li>
+        <li><strong>Push notification token</strong> — to deliver message notifications to your device</li>
+      </ul>
+      <p>We also automatically collect:</p>
+      <ul>
+        <li>Device type and operating system version</li>
+        <li>App usage data and crash reports</li>
+        <li>Login timestamps and session data</li>
+      </ul>
+    </section>
 
-  <section>
-    <div class="section-number">03 / SHARING YOUR INFORMATION</div>
-    <h2>Who We Share With</h2>
-    <p>We do not sell your personal information. We may share data with:</p>
-    <ul>
-      <li><strong>Firebase / Google</strong> — our database, authentication, and storage provider</li>
-      <li><strong>Expo</strong> — our mobile app platform for push notifications</li>
-      <li><strong>Law enforcement</strong> — if required by law or to protect safety</li>
-    </ul>
-    <div class="warning-box">
-      <p>⚠️ Messages you send are visible to the recipient. Do not share sensitive personal information in chats.</p>
+    <div class="divider"></div>
+
+    <section>
+      <div class="section-number">02 / How We Use Your Information</div>
+      <h2>How We Use It</h2>
+      <ul>
+        <li>To create and manage your account</li>
+        <li>To enable real-time messaging between drivers</li>
+        <li>To send push notifications for new messages</li>
+        <li>To verify your identity via SMS</li>
+        <li>To enforce our Terms of Service and safety policies</li>
+        <li>To investigate reports of harassment or abuse</li>
+        <li>To improve and maintain the app</li>
+      </ul>
+      <div class="highlight-box">
+        <p>🔒 <strong>Your phone number is never visible to other users.</strong> It is only used for account verification and is stored securely.</p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="section-number">03 / Sharing Your Information</div>
+      <h2>Who We Share With</h2>
+      <p>We do not sell your personal information. We may share data with:</p>
+      <ul>
+        <li><strong>Firebase / Google</strong> — our database, authentication, and storage provider</li>
+        <li><strong>Expo</strong> — our mobile app platform for push notifications</li>
+        <li><strong>ElevenLabs</strong> — AI voice processing for the optional VoiceSwap feature. If you enable VoiceSwap, your voice recordings are sent to ElevenLabs servers to be re-voiced and are not stored by ElevenLabs after processing</li>
+        <li><strong>RevenueCat</strong> — subscription and in-app purchase management</li>
+        <li><strong>Law enforcement</strong> — if required by law or to protect safety</li>
+      </ul>
+      <div class="warning-box">
+        <p>⚠️ Messages you send are visible to the recipient. Do not share sensitive personal information in chats.</p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="section-number">04 / Data Retention</div>
+      <h2>How Long We Keep It</h2>
+      <p>We retain your data for as long as your account is active. You can request deletion of your account and associated data at any time by contacting us. Upon deletion:</p>
+      <ul>
+        <li>Your profile is removed from our database</li>
+        <li>Your messages remain visible to recipients but are anonymized</li>
+        <li>Media files are deleted from storage within 30 days</li>
+      </ul>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="section-number">05 / Your Rights</div>
+      <h2>Your Rights</h2>
+      <p>You have the right to:</p>
+      <ul>
+        <li>Access the personal data we hold about you</li>
+        <li>Request correction of inaccurate data</li>
+        <li>Request deletion of your account and data</li>
+        <li>Opt out of push notifications at any time in Settings</li>
+        <li>Change your license plate once every 30 days</li>
+      </ul>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="section-number">06 / Children's Privacy</div>
+      <h2>Children's Privacy</h2>
+      <p>BumperTap is intended for users who are <strong>18 years of age or older</strong> and hold a valid driver's license. We do not knowingly collect information from anyone under 18. If you believe a minor has created an account, please contact us immediately.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="section-number">07 / Security</div>
+      <h2>Security</h2>
+      <p>We implement industry-standard security measures including:</p>
+      <ul>
+        <li>Firebase Authentication for secure login</li>
+        <li>Encrypted data transmission (HTTPS/TLS)</li>
+        <li>Firestore security rules restricting unauthorized access</li>
+        <li>Phone verification to prevent fake accounts</li>
+      </ul>
+      <p>No method of transmission over the internet is 100% secure. We cannot guarantee absolute security.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="section-number">08 / Changes</div>
+      <h2>Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time. We will notify you of significant changes through the app. Your continued use of BumperTap after changes are posted constitutes your acceptance of the updated policy.</p>
+    </section>
+
+    <div class="contact-card">
+      <h3>Questions?</h3>
+      <p>If you have any questions about this Privacy Policy, please reach out.</p>
+      <a href="mailto:privacy@bumpertap.com" class="contact-link">privacy@bumpertap.com</a>
     </div>
-  </section>
+  </main>
 
-  <div class="divider"></div>
-
-  <section>
-    <div class="section-number">04 / DATA RETENTION</div>
-    <h2>How Long We Keep It</h2>
-    <p>We retain your data for as long as your account is active. You can request deletion of your account and associated data at any time by contacting us. Upon deletion:</p>
-    <ul>
-      <li>Your profile is removed from our database</li>
-      <li>Your messages remain visible to recipients but are anonymized</li>
-      <li>Media files are deleted from storage within 30 days</li>
-    </ul>
-  </section>
-
-  <div class="divider"></div>
-
-  <section>
-    <div class="section-number">05 / YOUR RIGHTS</div>
-    <h2>Your Rights</h2>
-    <p>You have the right to:</p>
-    <ul>
-      <li>Access the personal data we hold about you</li>
-      <li>Request correction of inaccurate data</li>
-      <li>Request deletion of your account and data</li>
-      <li>Opt out of push notifications at any time in Settings</li>
-      <li>Change your license plate once every 30 days</li>
-    </ul>
-  </section>
-
-  <div class="divider"></div>
-
-  <section>
-    <div class="section-number">06 / CHILDREN'S PRIVACY</div>
-    <h2>Children's Privacy</h2>
-    <p>PlateChat is intended for users who are <strong>18 years of age or older</strong> and hold a valid driver's license. We do not knowingly collect information from anyone under 18. If you believe a minor has created an account, please contact us immediately.</p>
-  </section>
-
-  <div class="divider"></div>
-
-  <section>
-    <div class="section-number">07 / SECURITY</div>
-    <h2>Security</h2>
-    <p>We implement industry-standard security measures including:</p>
-    <ul>
-      <li>Firebase Authentication for secure login</li>
-      <li>Encrypted data transmission (HTTPS/TLS)</li>
-      <li>Firestore security rules restricting unauthorized access</li>
-      <li>Phone verification to prevent fake accounts</li>
-    </ul>
-    <p>No method of transmission over the internet is 100% secure. We cannot guarantee absolute security.</p>
-  </section>
-
-  <div class="divider"></div>
-
-  <section>
-    <div class="section-number">08 / CHANGES</div>
-    <h2>Changes to This Policy</h2>
-    <p>We may update this Privacy Policy from time to time. We will notify you of significant changes through the app. Your continued use of PlateChat after changes are posted constitutes your acceptance of the updated policy.</p>
-  </section>
-
-  <div class="contact-card">
-    <h3>Questions?</h3>
-    <p>If you have any questions about this Privacy Policy, please contact us.</p>
-    <a href="mailto:privacy@platechat.app" class="contact-link">privacy@platechat.app</a>
-  </div>
-
-</main>
-
-<footer>
-  <p>© 2026 PlateChat · <a href="terms.html">Terms of Service</a> · United States</p>
-</footer>
+  <footer>
+    <div class="footer-left">
+      <img src="images/bumpertap-icon-top-menu.png" alt="BumperTap" />
+      <span>BumperTap</span>
+    </div>
+    <p>© 2026 BumperTap. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="terms.html">Terms of Service</a>
+      <a href="index.html">Home</a>
+    </div>
+  </footer>
 
 </body>
 </html>

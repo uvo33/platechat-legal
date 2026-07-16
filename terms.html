@@ -1,304 +1,312 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Terms of Service — PlateChat</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap');
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — BumperTap</title>
+  <link rel="icon" type="image/png" href="images/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0a; --surface: #111; --border: #1e1e1e;
+      --accent: #4fc3f7; --white: #ffffff; --muted: #888;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--white); font-family: 'Inter', system-ui, sans-serif; line-height: 1.7; }
 
-  :root {
-    --black: #0a0a0a;
-    --white: #f0ede8;
-    --blue: #4fc3f7;
-    --orange: #f97316;
-    --gray: #888;
-    --card: #111;
-    --border: #1e1e1e;
-  }
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 32px; height: 64px;
+      background: rgba(10,10,10,0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-logo span { font-size: 17px; font-weight: 800; color: var(--white); }
+    .nav-back { font-size: 14px; color: var(--accent); text-decoration: none; font-weight: 500; }
+    .nav-back:hover { text-decoration: underline; }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+    .hero {
+      padding: 80px 32px 64px; border-bottom: 1px solid var(--border);
+      max-width: 760px; margin: 0 auto;
+    }
+    .hero-tag { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 900; letter-spacing: -0.5px; margin-bottom: 16px; }
+    .hero-meta { color: var(--muted); font-size: 14px; }
+    .hero-meta span { color: var(--accent); }
 
-  body {
-    background: var(--black);
-    color: var(--white);
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 300;
-    line-height: 1.8;
-  }
+    main { max-width: 760px; margin: 0 auto; padding: 56px 32px 96px; }
 
-  header {
-    padding: 32px 24px 24px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    position: sticky;
-    top: 0;
-    background: rgba(10,10,10,0.95);
-    backdrop-filter: blur(12px);
-    z-index: 100;
-  }
+    .intro-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 3px solid var(--accent); border-radius: 16px;
+      padding: 24px 28px; margin-bottom: 56px;
+      font-size: 15px; color: var(--muted); line-height: 1.8;
+    }
+    .intro-card strong { color: var(--white); font-weight: 600; }
 
-  .logo-ring {
-    width: 36px; height: 36px;
-    border-radius: 50%; border: 3px solid var(--white);
-    flex-shrink: 0;
-  }
+    section { margin-bottom: 52px; }
+    .section-number { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    h2 { font-size: 22px; font-weight: 800; color: var(--white); margin-bottom: 16px; letter-spacing: -0.3px; }
+    p { color: var(--muted); font-size: 15px; margin-bottom: 12px; line-height: 1.8; }
+    p strong { color: var(--white); font-weight: 600; }
 
-  .header-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 22px; letter-spacing: 2px; color: var(--white);
-  }
+    ul { list-style: none; margin: 12px 0 16px; display: flex; flex-direction: column; gap: 8px; }
+    ul li { color: var(--muted); font-size: 15px; padding-left: 20px; position: relative; line-height: 1.6; }
+    ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 12px; top: 3px; }
+    ul li strong { color: var(--white); font-weight: 600; }
 
-  .header-badge {
-    margin-left: auto;
-    background: var(--orange); color: var(--black);
-    font-size: 11px; font-weight: 500;
-    padding: 4px 12px; border-radius: 20px; letter-spacing: 0.5px;
-  }
+    .highlight-box {
+      background: rgba(79,195,247,0.06); border: 1px solid rgba(79,195,247,0.2);
+      border-radius: 12px; padding: 16px 20px; margin-top: 16px;
+    }
+    .highlight-box p { color: var(--muted); margin: 0; }
 
-  .hero {
-    padding: 64px 24px 48px;
-    border-bottom: 1px solid var(--border);
-    position: relative; overflow: hidden;
-  }
+    .warning-box {
+      background: rgba(255,107,53,0.06); border: 1px solid rgba(255,107,53,0.2);
+      border-radius: 12px; padding: 16px 20px; margin-top: 16px;
+    }
+    .warning-box p { color: var(--muted); margin: 0; }
 
-  .hero::before {
-    content: 'TERMS';
-    position: absolute;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 180px;
-    color: rgba(249,115,22,0.04);
-    top: -20px; right: -20px;
-    letter-spacing: 8px; pointer-events: none;
-  }
+    .prohibited-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px; margin: 16px 0;
+    }
+    .prohibited-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 16px;
+      font-size: 14px; color: var(--muted);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .prohibited-item::before { content: '✕'; color: #ef5350; font-size: 12px; font-weight: 700; flex-shrink: 0; }
 
-  .hero-label { font-size: 11px; letter-spacing: 3px; color: var(--orange); text-transform: uppercase; margin-bottom: 12px; }
-  .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: 52px; letter-spacing: 3px; line-height: 1; margin-bottom: 16px; }
-  .hero-meta { color: var(--gray); font-size: 14px; }
-  .hero-meta span { color: var(--orange); }
+    .divider { height: 1px; background: var(--border); margin: 48px 0; }
 
-  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+    .contact-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 36px; text-align: center; margin-top: 56px;
+    }
+    .contact-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+    .contact-card p { color: var(--muted); margin-bottom: 20px; }
+    .contact-link {
+      display: inline-block; background: var(--accent); color: #000;
+      font-weight: 700; font-size: 14px; padding: 12px 24px;
+      border-radius: 50px; text-decoration: none; transition: opacity 0.2s;
+    }
+    .contact-link:hover { opacity: 0.85; }
 
-  .intro-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-left: 3px solid var(--orange); border-radius: 12px;
-    padding: 24px; margin-bottom: 48px;
-    font-size: 15px; color: var(--gray); line-height: 1.8;
-  }
-  .intro-card strong { color: var(--white); font-weight: 500; }
+    footer {
+      border-top: 1px solid var(--border); padding: 32px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-left { display: flex; align-items: center; gap: 8px; }
+    .footer-left img { width: 24px; height: 24px; border-radius: 6px; }
+    .footer-left span { font-size: 13px; font-weight: 700; }
+    footer p { font-size: 13px; color: #333; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 13px; color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--accent); }
 
-  section { margin-bottom: 48px; }
-
-  .section-number { font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 3px; color: var(--orange); margin-bottom: 8px; }
-
-  h2 { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 2px; color: var(--white); margin-bottom: 16px; }
-
-  p { color: var(--gray); font-size: 15px; margin-bottom: 12px; }
-  p strong { color: var(--white); font-weight: 500; }
-
-  ul { list-style: none; margin: 12px 0 16px; }
-  ul li {
-    color: var(--gray); font-size: 15px;
-    padding: 6px 0 6px 20px; position: relative;
-    border-bottom: 1px solid var(--border);
-  }
-  ul li:last-child { border-bottom: none; }
-  ul li::before { content: '→'; position: absolute; left: 0; color: var(--orange); font-size: 12px; }
-
-  .highlight-box {
-    background: rgba(79,195,247,0.06); border: 1px solid rgba(79,195,247,0.2);
-    border-radius: 12px; padding: 20px; margin: 16px 0;
-  }
-  .highlight-box p { margin: 0; }
-
-  .warning-box {
-    background: rgba(239,83,80,0.06); border: 1px solid rgba(239,83,80,0.2);
-    border-radius: 12px; padding: 20px; margin: 16px 0;
-  }
-  .warning-box p { margin: 0; color: #ef5350; }
-
-  .contact-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 32px; text-align: center; margin-top: 48px;
-  }
-  .contact-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 2px; margin-bottom: 8px; }
-  .contact-card p { margin-bottom: 16px; }
-  .contact-link {
-    display: inline-block; background: var(--orange); color: var(--black);
-    font-weight: 500; font-size: 14px; padding: 12px 28px;
-    border-radius: 30px; text-decoration: none; letter-spacing: 0.5px;
-  }
-
-  footer { border-top: 1px solid var(--border); padding: 24px; text-align: center; color: var(--gray); font-size: 13px; }
-  footer a { color: var(--blue); text-decoration: none; }
-
-  .divider { height: 1px; background: var(--border); margin: 32px 0; }
-
-  .prohibited-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0;
-  }
-  .prohibited-item {
-    background: rgba(239,83,80,0.06); border: 1px solid rgba(239,83,80,0.15);
-    border-radius: 10px; padding: 12px 14px;
-    color: var(--gray); font-size: 14px;
-  }
-  .prohibited-item::before { content: '✕ '; color: #ef5350; font-weight: bold; }
-
-  @media (max-width: 480px) { .prohibited-grid { grid-template-columns: 1fr; } }
-</style>
+    @media (max-width: 640px) {
+      nav { padding: 0 20px; }
+      .hero, main { padding-left: 20px; padding-right: 20px; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+      .prohibited-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
 </head>
 <body>
 
-<header>
-  <div class="logo-ring"></div>
-  <span class="header-title">PLATECHAT</span>
-  <span class="header-badge">Terms of Service</span>
-</header>
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <img src="images/bumpertap-icon-top-menu.png" alt="BumperTap" />
+      <span>BumperTap</span>
+    </a>
+    <a class="nav-back" href="index.html">← Back to home</a>
+  </nav>
 
-<div class="hero">
-  <div class="hero-label">Legal Document</div>
-  <h1>Terms of Service</h1>
-  <p class="hero-meta">Last updated: <span>May 8, 2026</span> &nbsp;·&nbsp; Effective immediately</p>
-</div>
-
-<main>
-
-  <div class="intro-card">
-    Please read these Terms of Service carefully before using PlateChat. By creating an account or using the app, you agree to be bound by these terms. If you do not agree, <strong>do not use PlateChat</strong>.
+  <div class="hero">
+    <div class="hero-tag">Legal Document</div>
+    <h1>Terms of Service</h1>
+    <p class="hero-meta">Last updated: <span>July 2026</span> &nbsp;·&nbsp; Effective immediately</p>
   </div>
 
-  <section>
-    <div class="section-number">01 / ELIGIBILITY</div>
-    <h2>Who Can Use PlateChat</h2>
-    <p>You must meet all of the following requirements to use PlateChat:</p>
-    <ul>
-      <li>Be at least <strong>18 years of age</strong></li>
-      <li>Hold a valid driver's license in the United States</li>
-      <li>Provide a valid US phone number for verification</li>
-      <li>Own or have authorized use of the license plate you register</li>
-      <li>Agree to these Terms and our Privacy Policy</li>
-    </ul>
-  </section>
-
-  <div class="divider"></div>
-
-  <section>
-    <div class="section-number">02 / YOUR ACCOUNT</div>
-    <h2>Account Rules</h2>
-    <ul>
-      <li>You may only register <strong>one account</strong> per phone number</li>
-      <li>You may only register a license plate that belongs to you</li>
-      <li>You may change your plate number once every <strong>30 days</strong></li>
-      <li>You are responsible for all activity under your account</li>
-      <li>Do not share your account with anyone else</li>
-      <li>Notify us immediately if you suspect unauthorized use</li>
-    </ul>
-    <div class="highlight-box">
-      <p>🔒 Registering a plate that does not belong to you is a violation of these Terms and may result in immediate account termination.</p>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <section>
-    <div class="section-number">03 / ACCEPTABLE USE</div>
-    <h2>What You Can & Can't Do</h2>
-    <p>PlateChat is designed for friendly, constructive communication between drivers. The following is strictly prohibited:</p>
-
-    <div class="prohibited-grid">
-      <div class="prohibited-item">Harassment or bullying</div>
-      <div class="prohibited-item">Threats of violence</div>
-      <div class="prohibited-item">Hate speech or discrimination</div>
-      <div class="prohibited-item">Spam or unsolicited messages</div>
-      <div class="prohibited-item">Sharing illegal content</div>
-      <div class="prohibited-item">Impersonating others</div>
-      <div class="prohibited-item">Stalking or following</div>
-      <div class="prohibited-item">Sexual or explicit content</div>
-      <div class="prohibited-item">Fraudulent activity</div>
-      <div class="prohibited-item">Registering fake plates</div>
+  <main>
+    <div class="intro-card">
+      Please read these Terms of Service carefully before using BumperTap. By creating an account or using the app, you agree to be bound by these terms. If you do not agree, <strong>do not use BumperTap</strong>.
     </div>
 
-    <div class="warning-box">
-      <p>🚫 Violations may result in immediate and permanent account termination without notice or refund.</p>
+    <section>
+      <div class="section-number">01 / Eligibility</div>
+      <h2>Who Can Use BumperTap</h2>
+      <p>You must meet all of the following requirements to use BumperTap:</p>
+      <ul>
+        <li>Be at least <strong>18 years of age</strong></li>
+        <li>Hold a valid driver's license in the United States</li>
+        <li>Provide a valid US phone number for verification</li>
+        <li>Own or have authorized use of the license plate you register</li>
+        <li>Agree to these Terms and our Privacy Policy</li>
+      </ul>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="section-number">02 / Your Account</div>
+      <h2>Account Rules</h2>
+      <ul>
+        <li>You may only register <strong>one account</strong> per phone number</li>
+        <li>You may only register a license plate that belongs to you</li>
+        <li>You may change your plate number once every <strong>30 days</strong></li>
+        <li>You are responsible for all activity under your account</li>
+        <li>Do not share your account with anyone else</li>
+        <li>Notify us immediately if you suspect unauthorized use</li>
+      </ul>
+      <div class="highlight-box">
+        <p>🔒 Registering a plate that does not belong to you is a violation of these Terms and may result in immediate account termination.</p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="section-number">03 / Acceptable Use</div>
+      <h2>What You Can & Can't Do</h2>
+      <p>BumperTap is designed for friendly, constructive communication between drivers. The following is strictly prohibited:</p>
+      <div class="prohibited-grid">
+        <div class="prohibited-item">Harassment or bullying</div>
+        <div class="prohibited-item">Threats of violence</div>
+        <div class="prohibited-item">Hate speech</div>
+        <div class="prohibited-item">Spam messages</div>
+        <div class="prohibited-item">Illegal content</div>
+        <div class="prohibited-item">Impersonating others</div>
+        <div class="prohibited-item">Stalking or following</div>
+        <div class="prohibited-item">Explicit content</div>
+        <div class="prohibited-item">Fraudulent activity</div>
+        <div class="prohibited-item">Registering fake plates</div>
+      </div>
+      <div class="warning-box">
+        <p>🚫 Violations may result in immediate and permanent account termination without notice.</p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="section-number">04 / Content</div>
+      <h2>Your Content</h2>
+      <p>You retain ownership of content you post. By using BumperTap, you grant us a limited license to store and display your content to provide the service. You are solely responsible for everything you send.</p>
+      <ul>
+        <li>Do not send content that violates any law</li>
+        <li>Do not send content that infringes on intellectual property</li>
+        <li>We may remove any content that violates these Terms</li>
+        <li>We may preserve content for legal compliance purposes</li>
+      </ul>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="section-number">05 / Subscriptions</div>
+      <h2>VoiceSwap Subscription</h2>
+      <p>BumperTap offers an optional auto-renewable subscription called <strong>VoiceSwap</strong> at <strong>$2.99 per month</strong>. VoiceSwap automatically re-voices your recorded messages in a chosen AI voice before sending.</p>
+      <ul>
+        <li>Payment is charged to your Apple ID account at purchase confirmation</li>
+        <li>The subscription automatically renews monthly unless cancelled at least 24 hours before the end of the current period</li>
+        <li>You can manage or cancel your subscription in your Apple ID account settings at any time</li>
+        <li>No refunds are provided for partial subscription periods</li>
+      </ul>
+      <div class="highlight-box">
+        <p>🔒 VoiceSwap voice recordings are processed by ElevenLabs and are not stored after processing. See our Privacy Policy for details.</p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="section-number">06 / Content Moderation</div>
+      <h2>Reporting & Moderation</h2>
+      <p>We are committed to keeping BumperTap safe. Users can report inappropriate content or behavior directly in the app by holding any message or using the Report Abuse option in the menu.</p>
+      <ul>
+        <li>We will review and respond to all abuse reports <strong>within 24 hours</strong></li>
+        <li>Content that violates these Terms will be removed promptly</li>
+        <li>Users who violate these Terms may be suspended or permanently banned</li>
+        <li>You can also contact us directly at <strong>support@bumpertap.app</strong></li>
+      </ul>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="section-number">07 / Safety</div>
+      <h2>Driver Safety</h2>
+      <div class="warning-box">
+        <p>🚗 <strong>Never use BumperTap while driving.</strong> Always pull over safely before sending or reading messages. You are solely responsible for operating your vehicle safely in compliance with all applicable laws.</p>
+      </div>
+      <p style="margin-top: 16px;">BumperTap is not liable for any accidents, injuries, or damages resulting from distracted driving or use of the app while operating a vehicle.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="section-number">08 / Disclaimers</div>
+      <h2>Disclaimers</h2>
+      <ul>
+        <li>BumperTap is provided "as is" without warranties of any kind</li>
+        <li>We do not verify the identity of users beyond phone verification</li>
+        <li>We are not responsible for content sent by other users</li>
+        <li>We do not guarantee message delivery or app availability</li>
+        <li>We are not liable for any damages arising from use of the app</li>
+      </ul>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="section-number">09 / Termination</div>
+      <h2>Termination</h2>
+      <p>We reserve the right to suspend or terminate your account at any time for violation of these Terms, suspicious activity, or for any other reason at our sole discretion. You may delete your account at any time through the app settings.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="section-number">10 / Governing Law</div>
+      <h2>Governing Law</h2>
+      <p>These Terms are governed by the laws of the <strong>United States</strong>. Any disputes arising from these Terms or your use of BumperTap shall be resolved through binding arbitration, except where prohibited by law.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="section-number">11 / Changes</div>
+      <h2>Changes to These Terms</h2>
+      <p>We may update these Terms at any time. We will notify you of material changes through the app. Your continued use of BumperTap after changes are posted means you accept the updated Terms.</p>
+    </section>
+
+    <div class="contact-card">
+      <h3>Questions About These Terms?</h3>
+      <p>Contact us with any questions or concerns.</p>
+      <a href="mailto:legal@bumpertap.com" class="contact-link">legal@bumpertap.com</a>
     </div>
-  </section>
+  </main>
 
-  <div class="divider"></div>
-
-  <section>
-    <div class="section-number">04 / CONTENT</div>
-    <h2>Your Content</h2>
-    <p>You retain ownership of content you post. By using PlateChat, you grant us a limited license to store and display your content to provide the service. You are solely responsible for everything you send.</p>
-    <ul>
-      <li>Do not send content that violates any law</li>
-      <li>Do not send content that infringes on intellectual property</li>
-      <li>We may remove any content that violates these Terms</li>
-      <li>We may preserve content for legal compliance purposes</li>
-    </ul>
-  </section>
-
-  <div class="divider"></div>
-
-  <section>
-    <div class="section-number">05 / SAFETY</div>
-    <h2>Driver Safety</h2>
-    <div class="warning-box">
-      <p>🚗 <strong>Never use PlateChat while driving.</strong> Always pull over safely before sending or reading messages. You are solely responsible for operating your vehicle safely in compliance with all applicable laws.</p>
+  <footer>
+    <div class="footer-left">
+      <img src="images/bumpertap-icon-top-menu.png" alt="BumperTap" />
+      <span>BumperTap</span>
     </div>
-    <p>PlateChat is not liable for any accidents, injuries, or damages resulting from distracted driving or use of the app while operating a vehicle.</p>
-  </section>
-
-  <div class="divider"></div>
-
-  <section>
-    <div class="section-number">06 / DISCLAIMERS</div>
-    <h2>Disclaimers</h2>
-    <ul>
-      <li>PlateChat is provided "as is" without warranties of any kind</li>
-      <li>We do not verify the identity of users beyond phone verification</li>
-      <li>We are not responsible for content sent by other users</li>
-      <li>We do not guarantee message delivery or app availability</li>
-      <li>We are not liable for any damages arising from use of the app</li>
-    </ul>
-  </section>
-
-  <div class="divider"></div>
-
-  <section>
-    <div class="section-number">07 / TERMINATION</div>
-    <h2>Termination</h2>
-    <p>We reserve the right to suspend or terminate your account at any time for violation of these Terms, suspicious activity, or for any other reason at our sole discretion. You may delete your account at any time through the app settings.</p>
-  </section>
-
-  <div class="divider"></div>
-
-  <section>
-    <div class="section-number">08 / GOVERNING LAW</div>
-    <h2>Governing Law</h2>
-    <p>These Terms are governed by the laws of the <strong>United States</strong>. Any disputes arising from these Terms or your use of PlateChat shall be resolved through binding arbitration, except where prohibited by law.</p>
-  </section>
-
-  <div class="divider"></div>
-
-  <section>
-    <div class="section-number">09 / CHANGES</div>
-    <h2>Changes to These Terms</h2>
-    <p>We may update these Terms at any time. We will notify you of material changes through the app. Your continued use of PlateChat after changes are posted means you accept the updated Terms.</p>
-  </section>
-
-  <div class="contact-card">
-    <h3>Questions About These Terms?</h3>
-    <p>Contact our legal team with any questions or concerns.</p>
-    <a href="mailto:legal@platechat.app" class="contact-link">legal@platechat.app</a>
-  </div>
-
-</main>
-
-<footer>
-  <p>© 2026 PlateChat · <a href="privacy.html">Privacy Policy</a> · United States</p>
-</footer>
+    <p>© 2026 BumperTap. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="index.html">Home</a>
+    </div>
+  </footer>
 
 </body>
 </html>
